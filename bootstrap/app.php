@@ -17,10 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Atrás do proxy do Railway/Render a URL chega como http; com isso o
-        // Laravel passa a gerar https e o navegador não bloqueia o áudio.
-        $middleware->trustProxies(at: '*');
-    })
+    // Atrás do proxy do Railway/Render a URL chega como http; com isso o
+    // Laravel passa a gerar https e o navegador não bloqueia o áudio.
+    $middleware->trustProxies(at: '*');
+
+    // Sem login numa rota /api/*, responde 401 em vez de tentar
+    // redirecionar para uma rota "login" que não existe
+    $middleware->redirectGuestsTo(fn (Request $request) => $request->is('api/*') ? null : '/');
+})
     ->withExceptions(function (Exceptions $exceptions): void {
         // /api/* sempre responde JSON
         $exceptions->shouldRenderJsonWhen(
