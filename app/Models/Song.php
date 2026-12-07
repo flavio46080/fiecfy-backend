@@ -10,13 +10,13 @@ class Song extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['albuns_id', 'title', 'is_explict', 'duration_seconds', 'track_number', 'audio_path'];
+    protected $fillable = ['deezer_id', 'albuns_id', 'title', 'is_explict', 'duration_seconds', 'track_number', 'audio_path'];
 
     // acessor roda ao ler 
     protected function duracao(): Attribute
     {
         return Attribute::make(
-            get: fn () => sprintf('%02d:%02d', intdiv($this->duration_seconds, 60), $this->duration_seconds % 60),
+            get: fn() => sprintf('%02d:%02d', intdiv($this->duration_seconds, 60), $this->duration_seconds % 60),
         );
     }
 
@@ -28,5 +28,10 @@ class Song extends Model
     public function playlists()
     {
         return $this->belongsToMany(Playlist::class);
+    }
+
+    public function likedBy()
+    {
+        return $this->belongsToMany(User::class, 'song_user')->withTimestamps();
     }
 }

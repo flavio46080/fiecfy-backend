@@ -17,6 +17,16 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
+    public function playlists()
+    {
+        return $this->hasMany(Playlist::class);
+    }
+
+    // músicas curtidas (tabela pivô song_user)
+    public function likedSongs()
+    {
+        return $this->belongsToMany(Song::class, 'song_user')->withTimestamps();
+    }
 
     /**
      * Get the attributes that should be cast.

@@ -13,6 +13,8 @@ class PlaylistResource extends JsonResource
             'id'          => $this->id,
             'name'        => $this->name,
             'genre'       => $this->genre,
+            'description' => $this->description,
+            'created_at'  => $this->created_at,
             'songs_count' => $this->whenCounted('songs'),
             'songs'       => SongResource::collection($this->whenLoaded('songs')),
         ];

@@ -12,7 +12,7 @@ class Album extends Model
 
     protected $table = 'albuns';
 
-    protected $fillable = ['artist_id', 'title', 'release_year', 'cover_image'];
+    protected $fillable = ['deezer_id', 'artist_id', 'title', 'release_year', 'cover_image'];
 
     // MUTATOR: roda ao SALVAR
     protected function title(): Attribute
@@ -21,6 +21,15 @@ class Album extends Model
             set: fn (string $value) => mb_strtoupper($value),
         );
     }
+
+    protected function coverUrl(): Attribute
+{
+    return Attribute::make(
+        get: fn () => $this->cover_image
+            ? (str_starts_with($this->cover_image, 'http') ? $this->cover_image : asset('storage/' . $this->cover_image))
+            : null,
+    );
+}
 
     public function artist()
     {

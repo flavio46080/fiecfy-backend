@@ -10,10 +10,16 @@ class Playlist extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['name', 'genre'];
+    protected $fillable = ['name', 'genre', 'description'];
+
+    // dono da playlist
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function songs()
     {
-        return $this->belongsToMany(Song::class);
+        return $this->belongsToMany(Song::class)->withTimestamps();
     }
 }

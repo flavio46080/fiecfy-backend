@@ -9,7 +9,7 @@ class Artist extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'genre', 'profile_pic_url'];
+   protected $fillable = ['deezer_id', 'name', 'genre', 'profile_pic_url'];
 
     public function albums()
     {

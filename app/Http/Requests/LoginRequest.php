@@ -18,4 +18,13 @@ class LoginRequest extends FormRequest
             'password' => ['required', 'string'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'email.required'    => 'Informe seu e-mail.',
+            'email.email'       => 'Esse e-mail não parece válido.',
+            'password.required' => 'Informe sua senha.',
+        ];
+    }
 }

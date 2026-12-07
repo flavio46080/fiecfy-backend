@@ -16,8 +16,17 @@ class PlaylistRequest extends FormRequest
         $obrigatorio = $this->isMethod('post') ? 'required' : 'sometimes';
 
         return [
-            'name'  => [$obrigatorio, 'string', 'max:255'],
-            'genre' => [$obrigatorio, 'string', 'max:100'],
+            'name'        => [$obrigatorio, 'string', 'max:255'],
+            'genre'       => ['nullable', 'string', 'max:100'],
+            'description' => ['nullable', 'string', 'max:500'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'Dê um nome para a playlist.',
+            'name.max'      => 'O nome da playlist pode ter no máximo 255 caracteres.',
         ];
     }
 }

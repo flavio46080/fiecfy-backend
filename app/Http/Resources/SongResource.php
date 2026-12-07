@@ -16,9 +16,15 @@ class SongResource extends JsonResource
             'duration'         => $this->duracao,            // "03:35" (Accessor)
             'duration_seconds' => $this->duration_seconds,
             'track_number'     => $this->track_number,
-            'audio_url'        => $this->audio_path
-                ? (str_starts_with($this->audio_path, 'http') ? $this->audio_path : asset('storage/' . $this->audio_path))
-                : null,
+
+            // O front toca ESTA url. Ela passa pelo nosso back-end, que renova
+            // o link do Deezer quando ele expira (veja MusicaController@audio).
+            'audio_url'        => $this->audio_path ? url("/api/musicas/{$this->id}/audio") : null,
+
+            // atalhos para o front não precisar navegar em album.artist
+            'artist_name'      => $this->whenLoaded('album', fn() => $this->album->artist?->name),
+            'cover_url'        => $this->whenLoaded('album', fn() => $this->album->cover_url),
+
             'album'            => new AlbumResource($this->whenLoaded('album')),
         ];
     }

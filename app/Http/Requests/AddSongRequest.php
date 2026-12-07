@@ -14,7 +14,15 @@ class AddSongRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'song_id' => ['required', 'exists:songs,id'],
+            'song_id' => ['required', 'integer', 'exists:songs,id'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'song_id.required' => 'Informe qual música adicionar.',
+            'song_id.exists'   => 'Essa música não existe.',
         ];
     }
 }

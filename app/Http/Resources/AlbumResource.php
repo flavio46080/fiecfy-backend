@@ -13,9 +13,7 @@ class AlbumResource extends JsonResource
             'id'           => $this->id,
             'title'        => $this->title,
             'release_year' => $this->release_year,
-            'cover_url'    => $this->cover_image
-                ? (str_starts_with($this->cover_image, 'http') ? $this->cover_image : asset('storage/' . $this->cover_image))
-                : null,
+            'cover_url'    => $this->cover_url, // Accessor do Model Album
             'artist'       => new ArtistResource($this->whenLoaded('artist')),
             'songs'        => SongResource::collection($this->whenLoaded('songs')),
         ];
