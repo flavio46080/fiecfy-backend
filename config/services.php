@@ -28,6 +28,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'deezer' => [
+        'url'        => env('DEEZER_API_URL', 'https://api.deezer.com'),
+        'verify_ssl' => env('DEEZER_VERIFY_SSL', true),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

@@ -23,12 +23,15 @@ class AuthController extends Controller
             'password' => Hash::make($dados['password']),
         ]);
 
-        // Se o Mailtrap falhar, o cadastro não pode quebrar
-        try {
-            Mail::to($user->email)->send(new WelcomeUserMail($user));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        // O e-mail é enviado DEPOIS de responder ao front. Assim, se o Mailtrap
+        // estiver lento ou fora do ar, o cadastro não trava nem quebra.
+        app()->terminating(function () use ($user) {
+            try {
+                Mail::to($user->email)->send(new WelcomeUserMail($user));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        });
 
         return (new UserResource($user))->response()->setStatusCode(201);
     }

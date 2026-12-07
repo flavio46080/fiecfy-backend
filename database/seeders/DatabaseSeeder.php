@@ -17,10 +17,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Usuário de teste: senha padrão do UserFactory = "password"
-        User::factory()->create([
+        $usuarioTeste = User::factory()->create([
             'name'  => 'Flávio',
             'email' => 'teste@fiecfy.com',
         ]);
+
+
 
         // 10 artistas, cada um com 2-3 álbuns, cada álbum com 6-10 músicas
         Artist::factory(10)->create()->each(function ($artist) {
@@ -32,7 +34,7 @@ class DatabaseSeeder extends Seeder
         // 5 playlists, cada uma com 8 músicas sorteadas (tabela pivô)
         $idsMusicas = Song::pluck('id');
 
-        Playlist::factory(5)->create()->each(function ($playlist) use ($idsMusicas) {
+        Playlist::factory(5)->for($usuarioTeste)->create()->each(function ($playlist) use ($idsMusicas) {
             $playlist->songs()->attach($idsMusicas->random(8)->all());
         });
     }
