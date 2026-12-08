@@ -23,8 +23,8 @@
                     "{\r",
                     "  \"name\": \"Teste\",\r",
                     "  \"email\": \"teste@fiecfy.com\",\r",
-                    "  \"password\": \"12345678\",\r",
-                    "  \"password_confirmation\": \"12345678\"\r",
+                    "  \"password\": \"password\",\r",
+                    "  \"password_confirmation\": \"password\"\r",
                     "}"
                 ],
                 "form": []
