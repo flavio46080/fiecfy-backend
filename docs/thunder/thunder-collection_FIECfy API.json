@@ -2,9 +2,72 @@
     "clientName": "Thunder Client",
     "collectionName": "FIECfy API",
     "collectionId": "aa551ed3-8689-4277-b341-c22251b594f3",
-    "dateExported": "2026-12-08T16:31:17.729Z",
+    "dateExported": "2026-12-08T17:09:16.989Z",
     "version": "1.4",
     "folders": [],
-    "requests": [],
-    "ref": "UB3k4lidAYlH4ILrpEQ2FLi8bXI1c_XZOFmhZdCGs8gHj6THp7WV7x9sAgcwXi215oFdkZwviNVFp4Y1x0Pimw"
+    "requests": [
+        {
+            "_id": "bcbad3da-33b5-4ff7-b23a-0d3c13bc7cbf",
+            "colId": "aa551ed3-8689-4277-b341-c22251b594f3",
+            "containerId": "",
+            "name": "Register",
+            "url": "{{base_url}}/register",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-08T17:05:03.613Z",
+            "modified": "2026-12-08T17:05:03.613Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"name\": \"Teste\",\r",
+                    "  \"email\": \"teste@fiecfy.com\",\r",
+                    "  \"password\": \"12345678\",\r",
+                    "  \"password_confirmation\": \"12345678\"\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "2e40a0ec-4742-4ec8-9ac6-a7705deb56e4",
+            "colId": "aa551ed3-8689-4277-b341-c22251b594f3",
+            "containerId": "",
+            "name": "login",
+            "url": "{{base_url}}/login",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-08T17:06:01.358Z",
+            "modified": "2026-12-08T17:06:01.358Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\r",
+                    "  \"email\": \"teste@fiecfy.com\",\r",
+                    "  \"password\": \"password\"\r",
+                    "}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "7b4b7d2c-24a6-410f-999e-8adf61f2b4be",
+            "colId": "aa551ed3-8689-4277-b341-c22251b594f3",
+            "containerId": "",
+            "name": "{{base_url}}/playlists",
+            "url": "{{base_url}}/playlists",
+            "method": "GET",
+            "sortNum": 40000,
+            "created": "2026-12-08T17:08:31.462Z",
+            "modified": "2026-12-08T17:08:31.462Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        }
+    ],
+    "ref": "UB3k4lidAYlH4ILrpEQ2FHzxEmoFbLd8_Zgphr0OcpiUDFtHtTx9VyA-AuoPlI5ry0M2bagrskos4Lpap7k-lg"
 }
