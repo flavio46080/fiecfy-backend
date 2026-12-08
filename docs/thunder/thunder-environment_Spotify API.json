@@ -1,0 +1,18 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "Spotify API",
+    "environmentId": "0c00e275-8203-40fa-b558-971319e9a753",
+    "dateExported": "2026-12-08T16:30:56.387Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "base_url",
+            "value": "https://fiecfy-backend-production.up.railway.app/api"
+        },
+        {
+            "name": "token",
+            "value": ""
+        }
+    ],
+    "ref": "dZ-LXy-fxP-hEQon9v5AXqd8yRX4FyPGZkURiB2n_9RgpmNedXB2QpE5ST2IIbCr"
+}
