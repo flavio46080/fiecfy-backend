@@ -16,13 +16,15 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
+        if (User::where('email', 'teste@fiecfy.com')->exists()) {
+            return;
+        }
+
         // Usuário de teste: senha padrão do UserFactory = "password"
         $usuarioTeste = User::factory()->create([
             'name'  => 'Flávio',
             'email' => 'teste@fiecfy.com',
         ]);
-
-
 
         // 10 artistas, cada um com 2-3 álbuns, cada álbum com 6-10 músicas
         Artist::factory(10)->create()->each(function ($artist) {
